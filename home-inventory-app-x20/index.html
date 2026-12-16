@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <title>LC Inventory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="auth-screen" id="authScreen">
+    <section class="auth-card" aria-labelledby="authTitle">
+      <div class="auth-brand"><span class="brand-mark">LC</span><span class="brand-copy"><strong>LC Inventory</strong><small>IT &amp; ICT COMPANY</small></span></div>
+      <p class="eyebrow" id="authEyebrow">LOCAL ACCOUNT</p>
+      <h1 id="authTitle">Sign in</h1>
+      <p class="auth-description" id="authDescription">Sign in to open your inventory on this device.</p>
+      <form id="authForm">
+        <label class="form-field" id="authNameField" hidden>Your name<input id="authName" autocomplete="name" maxlength="80" placeholder="Your name"></label>
+        <label class="form-field">Email<input id="authEmail" type="email" required autocomplete="username" maxlength="120" placeholder="you@company.com"></label>
+        <label class="form-field">Password<input id="authPassword" type="password" required autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></label>
+        <div class="form-error" id="authError" role="alert"></div>
+        <button class="button primary auth-submit" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="auth-note">This account is saved in this browser only. Team accounts and shared sign-in require a secure server.</p>
+    </section>
+  </main>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="LC Inventory home">
+        <img class="brand-mark" src="NewLogo.jpg" alt="LC Inventory">
+        <span class="brand-copy"><strong>LC Inventory</strong><small>IT Inventory</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-item active" href="#inventory"><span class="nav-icon">▦</span> Inventory <span id="navCount" class="nav-count">0</span></a>
+        
+      </nav>
+      <div class="sidebar-bottom"><span class="online-dot"></span><span>Saved on this device</span></div>
+    </aside>
+
+    <main class="main-area" id="inventory">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Inventory</strong></div>
+        <div class="top-actions"><span class="today" id="today"></span><span class="avatar">LC</span><button type="button" class="button secondary logout-button" id="logoutButton">Sign out</button></div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-heading">
+          <div><p class="eyebrow">ASSET MANAGEMENT</p><h1>Inventory</h1><p class="subheading">Keep track of the equipment and supplies your team depends on.</p></div>
+          <button class="button primary" id="addButton"><span class="plus">+</span> Add item</button>
+        </div>
+
+        <section class="stats" aria-label="Inventory summary">
+          <article class="stat-card"><div class="stat-top"><span>Total items</span><span class="stat-icon blue">▦</span></div><strong id="totalItems">0</strong><small>Across all locations</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Item types</span><span class="stat-icon purple">◇</span></div><strong id="typeCount">0</strong><small>Unique inventory entries</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Low stock</span><span class="stat-icon amber">!</span></div><strong id="lowStock">0</strong><small>Items at 2 units or fewer</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Locations</span><span class="stat-icon green">⌖</span></div><strong id="locationCount">0</strong><small>In use across the company</small></article>
+        </section>
+
+        <section class="inventory-panel">
+          <div class="panel-heading"><div><h2>All inventory</h2><p>Review and manage your company’s equipment.</p></div><div class="panel-actions"><button class="button secondary export-button" id="shareButton" title="Share inventory as a CSV file"><span>↗</span> Share</button><button class="button secondary export-button" id="exportButton" title="Download inventory as CSV"><span>↓</span> Export</button></div></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search items, categories, or locations…" aria-label="Search inventory"></label><label class="filter-wrap"><span class="filter-label">Category</span><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select></label><label class="filter-wrap"><span class="filter-label">Location</span><select id="locationFilter" aria-label="Filter by location"><option value="">All locations</option></select></label></div>
+          <div class="table-wrap"><table><thead><tr><th>ITEM</th><th>CATEGORY</th><th>LOCATION</th><th>QUANTITY</th><th>STATUS</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="inventoryBody"></tbody></table><div class="empty-state" id="emptyState"><div class="empty-icon">▦</div><h3>No items found</h3><p>Add your first inventory item, or change your search and filters.</p><button class="button secondary" id="emptyAddButton">Add an item</button></div></div>
+          <div class="table-footer"><span id="resultCount">0 items</span><span>Inventory is stored locally in this browser</span></div>
+        </section>
+        <footer>LC Inventory <span>·</span> idea💼</footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="itemDialog">
+    <form id="itemForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">INVENTORY RECORD</p><h2 id="dialogTitle">Add item</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="itemId">
+      <label class="form-field">Item name <span>*</span><input id="itemName" required maxlength="80" placeholder="e.g. Laptop"></label>
+      <div class="form-grid"><label class="form-field">Category <span>*</span><select id="itemCategory" required><option value="">Choose a category</option><option>Computers</option><option>Networking</option><option>Peripherals</option><option>Office supplies</option><option>Software</option><option>Other</option></select></label><label class="form-field">Quantity <span>*</span><input id="itemQuantity" type="number" min="0" step="1" required value="1"></label></div>
+      <label class="form-field">Location <span>*</span><input id="itemLocation" required maxlength="60" list="locationsList" placeholder="e.g. Main office"><datalist id="locationsList"></datalist></label>
+      <label class="form-field">Notes <small>(optional)</small><textarea id="itemNotes" rows="3" maxlength="300" placeholder="Serial number, condition, or other details"></textarea></label>
+      <div class="form-error" id="formError" role="alert"></div>
+      <div class="dialog-actions"><button type="button" class="button secondary" id="cancelButton">Cancel</button><button type="submit" class="button primary">Save item</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
